@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>रोहित संग महिमा - शाही आमंत्रation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Hind:wght@400;700&family=Kalam:wght@700&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+    <style>
+        :root { --maroon: #4a0000; --gold: #D4AF37; --cream: #FDFBF8; --glass: rgba(255, 255, 255, 0.4); }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body, html { height: 100%; background: #1a0000; font-family: 'Hind', sans-serif; overflow: hidden; }
+
+        /* 1. ओपनिंग पेज (Splash Screen) */
+        #splash-page {
+            position: fixed; width: 100%; height: 100%; background: var(--maroon);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 2000; transition: 1s ease-in-out; cursor: pointer;
+            border: 20px double var(--gold); text-align: center;
+        }
+
+        /* 2. मुख्य कार्ड कंटेनर (Large Segmented Layout) */
+     .card-wrapper { 
+            height: 100vh; width: 100%; display: flex; justify-content: center; 
+            background: radial-gradient(circle, #2c0000, #000); 
+            overflow-y: auto; padding: 10px; scroll-behavior: smooth;
+        }
+     .main-card { 
+            width: 100%; max-width: 650px; background: var(--cream); 
+            border: 5px solid var(--gold); outline: 15px double var(--gold); outline-offset: -10px;
+            padding: 50px 20px; text-align: center; position: relative;
+            box-shadow: 0 0 100px rgba(212, 175, 55, 0.6); margin: 20px 0;
+        }
+
+        /* 3. गोल्ड पार्टिकल वर्षा (Falling Gold Dust) */
+        #dust-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+     .particle { position: absolute; background: var(--gold); border-radius: 50%; opacity: 0.8; animation: drift linear infinite; }
+        @keyframes drift { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+        /* 4. सेगमेंटेड फ्रेम्स (Photos & Individual Sections) */
+     .section-gold-frame { 
+            border: 2px solid var(--gold); padding: 25px 10px; margin: 30px 0; border-radius: 15px;
+            background: #fffdf9; position: relative; box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        /* 5. सर्कल फोटो और पिता का नाम */
+     .couple-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px; }
+     .member-box { display: flex; flex-direction: column; align-items: center; width: 45%; min-width: 175px; }
+     .circle-frame { 
+            width: 180px; height: 180px; border: 6px solid var(--gold); padding: 4px;
+            border-radius: 50%; overflow: hidden; background: white; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+     .circle-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+     .father-pill { 
+            margin-top: 15px; border: 1.5px solid var(--gold); padding: 5px 15px; 
+            border-radius: 20px; color: var(--maroon); font-weight: 900; font-size: 1rem; 
+            background: #fff9ed; box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* 6. ग्लास सुविचार (Glassmorphism) */
+     .glass-box {
+            background: var(--glass); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.5); margin: 35px auto; padding: 25px; 
+            border-radius: 20px; color: #111; font-weight: bold; font-style: italic; 
+            line-height: 1.8; max-width: 95%; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 7. नामों का नया स्टाइल */
+     .gold-shiny-text { 
+            font-family: 'Kalam', cursive; font-size: 4.2rem; color: var(--maroon); margin: 15px 0;
+            text-shadow: 1px 1px 0px var(--gold);
+        }
+
+     .reception-special { background: var(--maroon); color: white; padding: 25px; border-radius: 15px; border: 3px solid var(--gold); margin: 30px 0; }
+
+        /* 8. मैन्युअल परिवार स्क्रॉल */
+     .family-manual-scroll {
+            height: 250px; overflow-y: auto; border: 1.5px solid var(--gold);
+            background: white; padding: 20px; margin: 25px 0; text-align: left;
+            font-size: 0.95rem; line-height: 1.9; color: #444; border-radius: 10px;
+        }
+     .family-manual-scroll strong { color: var(--maroon); font-size: 1.2rem; display: block; border-bottom: 1.5px solid #eee; margin-top: 15px; }
+
+        /* 9. बिजनेस क्रेडिट और RSVP */
+     .biz-footer { margin-top: 60px; padding: 30px 10px; border-top: 2px dashed var(--gold); background: #fefefe; }
+     .whatsapp-biz { background: #25D366; color: white; padding: 15px 35px; text-decoration: none; border-radius: 50px; font-weight: 900; display: inline-flex; align-items: center; gap: 10px; border: 2px solid white; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body>
+
+    <div id="splash-page" onclick="this.style.transform='translateY(-100%)'">
+        <div style="font-size: 6rem; color: var(--gold); animation: pulse 2s infinite;">📜</div>
+        <h1 style="color: var(--gold); font-family: 'Playfair Display'; font-size: 3.5rem; margin-top: 20px;">मांगलिक निमंत्रण</h1>
+        <p style="color: white; margin-top: 10px; font-size: 1.4rem;">रोहित संग महिमा</p>
+        <div style="margin-top: 50px; border: 2px solid var(--gold); padding: 15px 45px; color: var(--gold); border-radius: 40px; font-weight: 900;">कार्ड खोलें</div>
+    </div>
+
+    <div class="card-wrapper">
+        <div class="main-card">
+            <div id="dust-container"></div>
+            
+            <div style="font-weight:bold; color:var(--maroon); font-size: 0.95rem; line-height: 1.6;">
+                ॥ श्री गणेशाय नमः ॥ <br> 
+                विघ्न हरण, मंगल करण गौरी पुत्र गणेश। <br> 
+                प्रथम निमंत्रण आपको, ब्रह्मा, विष्णु, महेश।।
+            </div>
+            
+            <div style="color:var(--gold); font-weight:900; margin-top:30px; font-size: 1.5rem; letter-spacing: 2px; text-transform: uppercase; border-bottom: 2px solid var(--gold); display: inline-block;">सेन परिवार का राजसी अभिनंदन</div>
+            
+            <div class="gold-shiny-text">Rohit & Mahima</div>
+
+            <div class="section-gold-frame">
+                <div class="couple-grid">
+                    <div class="member-box">
+                        <div class="circle-frame"><img src="images/bride.jpg" alt="महिमा" onerror="this.src='https://via.placeholder.com/180?text=Bride'"></div>
+                        <div class="father-pill">सुपुत्री: श्री जितेन्द्र सेन</div>
+                    </div>
+                    <div class="member-box">
+                        <div class="circle-frame"><img src="images/groom.jpg" alt="रोहित" onerror="this.src='https://via.placeholder.com/180?text=Groom'"></div>
+                        <div class="father-pill">सुपुत्र: श्री जुगलकिशोर सेन</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-box">
+                "विवाह... मिलन है दो परिवारों का, वादा है... साथ निभाने का,<br>
+                समय है... सपने सजाने का लम्हा है... खुशियाँ मनाने का।"
+            </div>
+
+            <div class="section-gold-frame">
+                <h2 style="color: var(--maroon); text-decoration: underline; margin-bottom: 20px; font-size: 2rem;">मांगलिक कार्यक्रम</h2>
+                <div style="margin-top:15px;">
+                    <p style="font-size: 1.6rem; font-weight: 900; color: #b00;">मण्डपाच्छादन</p>
+                    <p style="font-weight:bold;">12 मार्च 2026, गुरुवार</p>
+                </div>
+                <div style="margin-top:25px;">
+                    <p style="font-size: 1.6rem; font-weight: 900; color: #b00;">मातृकापूजन / हल्दी</p>
+                    <p style="font-weight:bold;">13 मार्च 2026, शुक्रवार</p>
+                </div>
+            </div>
+
+            <div class="reception-special">
+                <div style="font-size: 1.8rem; font-weight: 900; color: var(--gold); text-decoration: underline;">बारात एवं पाणिग्रहण</div>
+                <p style="font-size: 1.4rem; font-weight: bold; margin: 10px 0;">14 मार्च 2026, शनिवार</p>
+                <p style="font-size: 1.1rem; opacity: 0.9;">स्थान: निज निवास, सहजपुरी, बरगी नगर, जबलपुर</p>
+                <p style="font-size: 0.85rem; margin-top:10px;">(बारात सायं 6:00 बजे महाराजपुर हेतु प्रस्थान करेगी)</p>
+                <a href="https://maps.google.com/?q=Sahajpuri+Bargi+Nagar+Jabalpur" target="_blank" style="color:var(--gold); font-weight:900; text-decoration:none; border-bottom:2px solid var(--gold); display:inline-block; margin-top:15px;">📍 वेन्यू मैप देखें</a>
+            </div>
+
+            <div class="section-gold-frame" style="border-style: double; border-width: 4px;">
+                <p style="font-size: 1.8rem; font-weight: 900; color: var(--maroon);">प्रीतिभोज समारोह</p>
+                <p style="font-size: 1.3rem; font-weight: bold; margin: 5px 0;">8 मार्च 2026, रविवार</p>
+                <p style="color: #666;">(सायं 7:00 बजे से आपके आगमन तक)</p>
+            </div>
+
+            <h4 style="color: var(--maroon); text-align: left; font-weight: 900; padding-left: 5px;">आत्मीय स्वजन (नीचे स्क्रॉल करें ↓)</h4>
+            <div class="family-manual-scroll">
+                <strong>विनीत:</strong> श्री जुगलकिशोर सेन, श्रीमती प्रभा बाई सेन <br>
+                <strong>दर्शनाभिलाषी:</strong> श्री उत्तम-मुन्नी, श्री बल्लू-ज्योति, श्री नरेश-आशा, श्री गोविंद-घिम्मो, श्री नरेन्द्र-नीतू, श्री नितिन-नेहा, श्री आशीष-निधि, श्री संतोष-पूजा, श्री शिवकुमार-प्रियंका, श्री नरेश-रेशमा <br>
+                <strong>स्वागतकांक्षी:</strong> उमा सेन (बड़ी मम्मी), श्री नारायण-निशा (चाचा-चाची), मुकेश-छमा, सुनील-वंदना, दिनेश-देविका, अनिल-रूपा, दीपक-दीप्ति, शिवम्-प्रतीक्षा <br>
+                <strong>निहारते नयन (चहल-पहल):</strong> कार्तिक, मानसिका, यश, अनुज, दिव्यानी, अदिति, वेदू, आकांक्षा, रितेश, अनुज, पायल, भूमि, आयुष, श्रेयांश, गौरव, अनाया, अंश, प्राशी
+            </div>
+
+            <a href="#" class="btn-royal" style="background: var(--maroon); width: 100%; margin-bottom: 40px; border-radius: 50px;" onclick="alert('शादी की मुख्य तिथि: 14 मार्च 2026')">📅 SAVE THE DATE</a>
+
+            <div class="biz-footer">
+                <p style="font-size: 1.1rem; color: #444; font-weight: bold; margin-bottom: 25px;">
+                    अगर आप भी अपने कस्टमर के लिए ऐसा शाही कार्ड बनवाना चाहते हैं?
+                </p>
+                <a href="https://wa.me/919302756802?text=नमस्ते सुजीत जी, मुझे भी रोहित-महिमा जैसा 'Gold Dust' स्टाइल वाला शाही कार्ड बनवाना है। कृपया जानकारी दें।" class="whatsapp-biz">
+                    <span>📱 Crafted by Sujeet Yadav</span>
+                </a>
+                <p style="margin-top: 15px; font-weight: 900; color: var(--maroon); font-size: 1.3rem;">संपर्क: 9302756802</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // गोल्ड पार्टिकल वर्षा लॉजिक (100% Working)
+        function startGoldRain() {
+            const container = document.getElementById('dust-container');
+            for (let i = 0; i < 120; i++) {
+                let p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + 'vw';
+                let size = Math.random() * 5 + 2;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.animationDuration = Math.random() * 3 + 2 + 's';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                p.style.top = '-5vh';
+                p.style.boxShadow = `0 0 ${size*2}px #D4AF37`;
+                container.appendChild(p);
+            }
+        }
+        startGoldRain();
+    </script>
+</body>
+</html>
